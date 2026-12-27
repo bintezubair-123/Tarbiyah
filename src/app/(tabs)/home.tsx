@@ -1,153 +1,343 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { TarbiyahLogo } from '@/components/brand';
-import { AppText, Badge, Button, Card, ScreenContainer, UrduText } from '@/components/ui';
+import { IslamicStarMotif } from '@/components/brand';
+import { ActivityCard, ArticleCard, ProgressBar } from '@/components/features';
+import { AppHeader } from '@/components/navigation';
+import { AppIcon, AppText, Badge, Card, ScreenContainer, UrduText } from '@/components/ui';
 import { useAppState } from '@/context';
-import { AGE_GROUP_OPTIONS, PARENTING_TOPICS } from '@/data';
-import { Colors, Spacing } from '@/theme';
+import { MOCK_ACTIVITIES, MOCK_ARTICLES } from '@/data';
+import { Colors, Radii, Spacing } from '@/theme';
+import { formatGregorianDate, formatHijriDateUrdu } from '@/utils/hijri';
+
+function getGreeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good Morning!';
+  if (hour < 17) return 'Good Afternoon!';
+  return 'Good Evening!';
+}
 
 /**
- * Temporary Phase 3 landing screen so Sign Up → Onboarding → Home and
- * Login → Home flows can be verified end-to-end with the custom TarbiyahTabBar.
- * Will be replaced by the full Home Dashboard (Screen 9) in Phase 4.
+ * Screen 9: Home Dashboard
+ * Warm, bilingual overview featuring Hijri date card, gentle daily progress,
+ * Today's Urdu Parenting Guide, Today's Activity, Community Highlight, and Gentle Reminder.
  */
-export default function HomePlaceholderScreen() {
+export default function HomeScreen() {
   const {
     user,
-    children,
-    selectedInterests,
     settings,
-    signOutLocal,
-    resetAllData,
+    posts,
+    unreadNotificationCount,
+    completedActivities,
+    articlesReadIds,
+    isArticleBookmarked,
+    toggleArticleBookmark,
+    isActivityCompleted,
   } = useAppState();
 
-  const interestLabels = selectedInterests
-    .map((id) => PARENTING_TOPICS.find((t) => t.id === id)?.label)
-    .filter(Boolean);
+  const firstName = user.fullName.trim().split(' ')[0] || 'Ayesha';
+  const featuredArticle = MOCK_ARTICLES.find((a) => a.featured) ?? MOCK_ARTICLES[0];
+  const dailyActivity = MOCK_ACTIVITIES[0];
+  const highlightPost = posts[0];
 
-  const handleSignOut = () => {
-    signOutLocal();
-    router.replace('/(auth)/welcome');
-  };
-
-  const handleReset = async () => {
-    await resetAllData();
-    router.replace('/(auth)/welcome');
-  };
+  // Gentle daily step progress (capped at 3 steps, never guilt-inducing)
+  const completedToday = Math.min(
+    3,
+    (articlesReadIds.length > 0 ? 1 : 0) +
+      (completedActivities.length > 0 ? 1 : 0) +
+      (isActivityCompleted(dailyActivity.id) ? 1 : 0)
+  );
+  const progressRatio = completedToday / 3;
+  const progressPercent = Math.round(progressRatio * 100);
 
   return (
-    <ScreenContainer edges={['top', 'left', 'right']} contentContainerStyle={styles.content}>
-      <View style={styles.header}>
-        <TarbiyahLogo size={40} />
-        <View style={styles.headerText}>
-          <AppText variant="labelMd" color={Colors.onSurfaceVariant}>
-            Assalam-o-Alaikum!
-          </AppText>
-          <AppText variant="headlineLg">Welcome, {user.fullName.split(' ')[0]}</AppText>
+    <ScreenContainer
+      edges={['top', 'left', 'right']}
+      contentContainerStyle={styles.content}>
+      {/* Personalized Greeting Header */}
+      <AppHeader
+        subtitle={getGreeting()}
+        title={`Welcome, ${firstName}`}
+        rightSlot={
+          <Pressable
+            onPress={() => router.push('/notifications')}
+            accessibilityRole="button"
+            accessibilityLabel="Notifications"
+            style={({ pressed }) => [styles.bellButton, pressed && styles.pressed]}>
+            <AppIcon name="notifications" size={22} color={Colors.primaryText} />
+            {unreadNotificationCount > 0 ? (
+              <View style={styles.bellDot}>
+                <Badge dot />
+              </View>
+            ) : null}
+          </Pressable>
+        }
+      />
+
+      {/* Hijri & Gregorian Date Card */}
+      <Card variant="gold" padding={14} style={styles.hijriCard}>
+        <View style={styles.hijriWatermark}>
+          <IslamicStarMotif size={92} variant="watermark" opacity={0.28} />
         </View>
-      </View>
 
-      <Card variant="mint" style={styles.card}>
-        <Badge label="Phase 3 Complete" tone="white" icon="check_circle" />
-        <AppText variant="titleLg" color={Colors.darkGreen}>
-          Onboarding Saved Locally
-        </AppText>
-        <UrduText variant="urduTitle" color={Colors.primaryText}>
-          ہر چھوٹا قدم محبت اور تربیت کی بنیاد ہے
-        </UrduText>
-        <AppText variant="bodyMd" color={Colors.onSurfaceVariant}>
-          The full Home Dashboard (Screen 9) will be built in Phase 4. Below is your persisted
-          AsyncStorage summary from Auth & Onboarding:
-        </AppText>
+        <View style={styles.hijriLeft}>
+          <View style={styles.moonCircle}>
+            <AppIcon name="dark_mode" size={20} color={Colors.darkGreen} />
+          </View>
+          <View style={styles.hijriTextBlock}>
+            <UrduText variant="urduTitle" align="left" color={Colors.primaryText} style={styles.hijriUrdu}>
+              {formatHijriDateUrdu(new Date(), settings.hijriOffset)}
+            </UrduText>
+            <AppText variant="labelSm" color={Colors.onSurfaceVariant}>
+              {formatGregorianDate()}
+            </AppText>
+          </View>
+        </View>
+
+        <Pressable
+          onPress={() => router.push('/profile/settings')}
+          hitSlop={6}
+          accessibilityRole="button"
+          accessibilityLabel="Adjust Hijri date"
+          style={({ pressed }) => [styles.tuneButton, pressed && styles.pressed]}>
+          <AppIcon name="tune" size={20} color={Colors.darkGreen} />
+        </Pressable>
       </Card>
 
-      <Card variant="default" style={styles.card}>
-        <AppText variant="titleMd">Saved Profile</AppText>
-        <AppText variant="bodyMd" color={Colors.onSurfaceVariant}>
-          Name: {user.fullName}
-        </AppText>
-        <AppText variant="bodyMd" color={Colors.onSurfaceVariant}>
-          Email: {user.email}
-        </AppText>
-        <AppText variant="bodyMd" color={Colors.onSurfaceVariant}>
-          Hijri Offset: {settings.hijriOffset} day(s)
-        </AppText>
-      </Card>
+      {/* Daily Progress Card */}
+      <Card variant="mint" style={styles.progressCard}>
+        <View style={styles.sectionHeaderRow}>
+          <View style={styles.progressTitleRow}>
+            <AppIcon name="spa" size={20} color={Colors.darkGreen} />
+            <AppText variant="titleMd" color={Colors.primaryText}>
+              Daily Progress
+            </AppText>
+          </View>
+          <Pressable
+            onPress={() => router.navigate('/(tabs)/progress')}
+            hitSlop={8}
+            accessibilityRole="link">
+            <AppText variant="labelMd" color={Colors.darkGreen} style={styles.underlineLink}>
+              View All
+            </AppText>
+          </Pressable>
+        </View>
 
-      <Card variant="default" style={styles.card}>
-        <AppText variant="titleMd">Child Profiles ({children.length})</AppText>
-        {children.length > 0 ? (
-          children.map((child) => {
-            const label =
-              AGE_GROUP_OPTIONS.find((opt) => opt.id === child.ageGroup)?.label ?? child.ageGroup;
-            return (
-              <AppText key={child.id} variant="bodyMd" color={Colors.onSurfaceVariant}>
-                • {label}
-                {child.nickname ? ` — ${child.nickname}` : ''}
-              </AppText>
-            );
-          })
-        ) : (
-          <AppText variant="bodyMd" color={Colors.onSurfaceVariant}>
-            No child profiles saved yet.
+        <ProgressBar progress={progressRatio} height={8} />
+
+        <View style={styles.sectionHeaderRow}>
+          <AppText variant="labelSm" color={Colors.onSurfaceVariant}>
+            {completedToday} of 3 gentle steps today
           </AppText>
-        )}
+          <AppText variant="labelMd" color={Colors.darkGreen}>
+            {progressPercent}%
+          </AppText>
+        </View>
       </Card>
 
-      <Card variant="default" style={styles.card}>
-        <AppText variant="titleMd">Selected Interests ({interestLabels.length})</AppText>
-        <AppText variant="bodyMd" color={Colors.onSurfaceVariant}>
-          {interestLabels.length > 0 ? interestLabels.join(', ') : 'None selected'}
-        </AppText>
-      </Card>
+      {/* Today's Parenting Guide (Featured Urdu Article) */}
+      <View style={styles.section}>
+        <View style={styles.sectionHeaderRow}>
+          <AppText variant="titleLg">Today&apos;s Parenting Guide</AppText>
+          <Pressable
+            onPress={() => router.navigate('/(tabs)/learn')}
+            hitSlop={8}
+            accessibilityRole="link">
+            <AppText variant="labelMd" color={Colors.darkGreen} style={styles.underlineLink}>
+              Library
+            </AppText>
+          </Pressable>
+        </View>
 
-      <View style={styles.actions}>
-        <Button
-          variant="soft"
-          icon="auto_awesome"
-          label="Open UI Component Showcase"
-          onPress={() => router.push('/ui-showcase')}
-        />
-        <Button
-          variant="secondary"
-          icon="logout"
-          label="Log Out (Back to Welcome)"
-          onPress={handleSignOut}
-        />
-        <Button
-          variant="ghost"
-          label="Reset Saved Onboarding Data"
-          onPress={() => {
-            void handleReset();
-          }}
+        <ArticleCard
+          article={featuredArticle}
+          variant="featured"
+          bookmarked={isArticleBookmarked(featuredArticle.id)}
+          onToggleBookmark={() => toggleArticleBookmark(featuredArticle.id)}
+          onPress={() =>
+            router.push({ pathname: '/article/[id]', params: { id: featuredArticle.id } })
+          }
         />
       </View>
+
+      {/* Today's Activity */}
+      <View style={styles.section}>
+        <AppText variant="titleLg">Today&apos;s Activity</AppText>
+        <ActivityCard
+          activity={dailyActivity}
+          completed={isActivityCompleted(dailyActivity.id)}
+          onStartPress={() =>
+            router.push({ pathname: '/activity/[id]', params: { id: dailyActivity.id } })
+          }
+        />
+      </View>
+
+      {/* Community Highlights */}
+      {highlightPost ? (
+        <View style={styles.section}>
+          <View style={styles.sectionHeaderRow}>
+            <AppText variant="titleLg">Community Highlights</AppText>
+            <Pressable
+              onPress={() => router.navigate('/(tabs)/community')}
+              hitSlop={8}
+              accessibilityRole="link">
+              <AppText variant="labelMd" color={Colors.darkGreen} style={styles.underlineLink}>
+                See Feed
+              </AppText>
+            </Pressable>
+          </View>
+
+          <Card
+            variant="lavender"
+            onPress={() =>
+              router.push({ pathname: '/community/[id]', params: { id: highlightPost.id } })
+            }
+            accessibilityLabel="Open highlighted community discussion"
+            style={styles.highlightCard}>
+            <View style={styles.sectionHeaderRow}>
+              <AppText variant="labelMd" color={Colors.primaryText}>
+                {highlightPost.authorName}
+                {highlightPost.city ? ` • ${highlightPost.city}` : ''}
+              </AppText>
+              <AppText variant="labelSm" color={Colors.onSurfaceVariant}>
+                {highlightPost.comments.length} replies
+              </AppText>
+            </View>
+            <AppText variant="bodyMd" color={Colors.primaryText} numberOfLines={2}>
+              &ldquo;{highlightPost.body}&rdquo;
+            </AppText>
+          </Card>
+        </View>
+      ) : null}
+
+      {/* Gentle Reminder (Daily Parenting Inspiration) */}
+      <Card variant="mint" style={styles.reminderCard}>
+        <View style={styles.reminderIconCircle}>
+          <AppIcon name="auto_awesome" size={20} color={Colors.darkGreen} />
+        </View>
+        <View style={styles.reminderCopy}>
+          <AppText variant="labelLg" color={Colors.darkGreen}>
+            Gentle Reminder
+          </AppText>
+          <AppText variant="bodyMd" color={Colors.primaryText}>
+            Every patient, loving moment with your child is a quiet blessing for your home.
+          </AppText>
+        </View>
+      </Card>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
   content: {
-    paddingTop: Spacing.sm,
     gap: Spacing.md,
-    paddingBottom: Spacing.xl,
+    paddingTop: Spacing.xs,
+    paddingBottom: Spacing.lg,
   },
-  header: {
+  bellButton: {
+    width: 44,
+    height: 44,
+    borderRadius: Radii.full,
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.outlineSubtle,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bellDot: {
+    position: 'absolute',
+    top: 8,
+    right: 9,
+  },
+  pressed: {
+    opacity: 0.85,
+  },
+  hijriCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    overflow: 'hidden',
+    gap: Spacing.sm,
+  },
+  hijriWatermark: {
+    position: 'absolute',
+    right: -12,
+    bottom: -16,
+  },
+  hijriLeft: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingVertical: Spacing.sm,
   },
-  headerText: {
+  moonCircle: {
+    width: 42,
+    height: 42,
+    borderRadius: Radii.full,
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.outlineWarm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  hijriTextBlock: {
     flex: 1,
     gap: 2,
   },
-  card: {
+  hijriUrdu: {
+    lineHeight: 30,
+    writingDirection: 'rtl',
+  },
+  tuneButton: {
+    width: 40,
+    height: 40,
+    borderRadius: Radii.full,
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.outlineWarm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  progressCard: {
+    gap: 10,
+  },
+  progressTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Spacing.sm,
   },
-  actions: {
+  section: {
+    gap: 10,
+  },
+  sectionHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     gap: Spacing.sm,
-    marginTop: Spacing.xs,
+  },
+  underlineLink: {
+    textDecorationLine: 'underline',
+  },
+  highlightCard: {
+    gap: 6,
+  },
+  reminderCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+  },
+  reminderIconCircle: {
+    width: 38,
+    height: 38,
+    borderRadius: Radii.full,
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.outlineSubtle,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  reminderCopy: {
+    flex: 1,
+    gap: 2,
   },
 });

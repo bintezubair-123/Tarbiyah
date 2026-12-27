@@ -51,6 +51,18 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Screen name="index" />
       <Stack.Screen name="(auth)" />
       <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="article/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="activity/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="activity/complete" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="community/create" options={{ animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="community/[id]" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="profile/children" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="profile/edit" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="profile/settings" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="profile/delete-account" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="notifications" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="support" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="bookmarks" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen
         name="ui-showcase"
         options={{
