@@ -27,6 +27,15 @@ export default function AppTabs() {
           renderingMode="template"
         />
       </NativeTabs.Trigger>
+
+      {/* TEMPORARY: Phase 2 QA preview — remove before Phase 3 */}
+      <NativeTabs.Trigger name="ui-showcase">
+        <NativeTabs.Trigger.Label>Showcase</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          src={require('@/assets/images/tabIcons/explore.png')}
+          renderingMode="template"
+        />
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }

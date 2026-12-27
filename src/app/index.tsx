@@ -1,98 +1,123 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
+import { useCallback, useEffect, useRef } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { IslamicStarMotif, TarbiyahLogo } from '@/components/brand';
+import { ProgressBar } from '@/components/features';
+import { AppIcon, AppText, ScreenContainer } from '@/components/ui';
+import { useAppState } from '@/context';
+import { Colors, Radii, Spacing } from '@/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+/**
+ * Screen 1: Splash Screen
+ * Warm Cream canvas with subtle geometric star & crescent accents, framed sprout mark,
+ * Tarbiyah wordmark, calm tagline, slim progress indicator, and tap-to-continue.
+ */
+export default function SplashScreen() {
+  const { isHydrated, hasCompletedOnboarding, isAuthenticated } = useAppState();
+  const hasNavigatedRef = useRef(false);
+
+  const navigateNext = useCallback(() => {
+    if (!isHydrated || hasNavigatedRef.current) return;
+    hasNavigatedRef.current = true;
+    if (hasCompletedOnboarding && isAuthenticated) {
+      router.replace('/(tabs)/home');
+    } else {
+      router.replace('/(auth)/welcome');
+    }
+  }, [hasCompletedOnboarding, isAuthenticated, isHydrated]);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+    const timer = setTimeout(navigateNext, 1800);
+    return () => clearTimeout(timer);
+  }, [isHydrated, navigateNext]);
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <ScreenContainer scrollable={false} backgroundColor={Colors.warmCream}>
+      <Pressable
+        onPress={navigateNext}
+        accessibilityRole="button"
+        accessibilityLabel="Continue to Tarbiyah"
+        style={styles.pressable}>
+        {/* Top decorative motifs */}
+        <View style={styles.topRow}>
+          <IslamicStarMotif size={44} variant="filled" />
+          <View style={styles.crescentCircle}>
+            <AppIcon name="dark_mode" size={20} color={Colors.darkGreen} />
+          </View>
+        </View>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+        {/* Centered brand identity */}
+        <View style={styles.centerBlock}>
+          <TarbiyahLogo framed frameSize={96} />
+          <AppText variant="displayLg" color={Colors.darkGreen} style={styles.brandTitle}>
+            Tarbiyah
+          </AppText>
+          <AppText variant="bodyLg" color={Colors.onSurfaceVariant} style={styles.tagline}>
+            Growing Together, Every Day.
+          </AppText>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        {/* Footer indicator */}
+        <View style={styles.footer}>
+          <View style={styles.indicatorTrack}>
+            <ProgressBar
+              progress={0.5}
+              height={5}
+              trackColor={Colors.softMint}
+              fillColor={Colors.primaryGreen}
+            />
+          </View>
+          <AppText variant="labelMd" color={Colors.darkGreen}>
+            Tap to continue
+          </AppText>
+        </View>
+      </Pressable>
+    </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  pressable: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: Spacing.md,
+  },
+  topRow: {
     flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    justifyContent: 'space-between',
+    paddingTop: Spacing.xs,
   },
-  heroSection: {
+  crescentCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: Radii.full,
+    backgroundColor: Colors.terracottaTint,
+    borderWidth: 1,
+    borderColor: Colors.softTerracotta,
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
   },
-  title: {
+  centerBlock: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.sm,
+  },
+  brandTitle: {
+    marginTop: Spacing.sm,
     textAlign: 'center',
   },
-  code: {
-    textTransform: 'uppercase',
+  tagline: {
+    textAlign: 'center',
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  footer: {
+    alignItems: 'center',
+    gap: 12,
+    paddingBottom: Spacing.lg,
+  },
+  indicatorTrack: {
+    width: 96,
   },
 });

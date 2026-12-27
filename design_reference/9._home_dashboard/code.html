@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarbiyah — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#138B46',
+        'dark-green': '#245B37',
+        'soft-mint': '#EAF5EC',
+        'warm-cream': '#FFF9EF',
+        'muted-gold': '#D6B56D',
+        'gold-tint': '#FBF4E2',
+        'soft-terracotta': '#E9A18D',
+        'terracotta-tint': '#FCEEE9',
+        'sunshine-yellow': '#F6C85F',
+        'soft-coral': '#FF9D91',
+        'lavender': '#E8E5FA',
+        'white': '#FFFFFF',
+        'primary-text': '#26352C',
+        'secondary-text': '#78847B',
+        'outline-subtle': '#D9E6D7',
+        'outline-warm': '#EDE4D3',
+        'coral-tint': '#FFEDEA',
+        'yellow-tint': '#FFEFD3',
+        'success': '#138B46',
+        'on-success': '#0B0B0B',
+        'warning': '#B38B27',
+        'on-warning': '#2A2A2A',
+        'error': '#B91D20',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690007',
+        'light-primary': '#138B46',
+        'light-on-primary': '#0B0B0B',
+        'light-primary-container': '#EAF5EC',
+        'light-on-primary-container': '#245B37',
+        'light-surface': '#FFF9EF',
+        'light-on-surface': '#26352C',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-variant': '#EAF5EC',
+        'light-on-surface-variant': '#67716A',
+        'light-outline': '#D9E6D7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'urdu-headline': ['20px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'urdu-title': ['17px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'urdu-body': ['15px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-caption': ['13px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-warm-cream text-primary-text font-body">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-3">
+      <div class="flex flex-col">
+        <span class="font-label text-label-md text-dark-green" data-design-text-token="label-md">Good Morning!</span>
+        <h1 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Welcome, Ayesha</h1>
+      </div>
+      <a href="../22-notifications/Notifications.html" aria-label="Notifications (3 unread)" class="relative w-12 h-12 rounded-full bg-white border border-outline-subtle inline-flex items-center justify-center text-primary-text hover:bg-soft-mint">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-primary-green border border-white" aria-hidden="true"></span>
+      </a>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-md">
+      <!-- Prominent Hijri Date Card -->
+      <section aria-label="Islamic Calendar" class="relative overflow-hidden p-4 rounded-xl bg-gold-tint border border-muted-gold flex items-center justify-between gap-3">
+        <svg aria-hidden="true" class="absolute -right-4 -bottom-4 w-24 h-24 text-muted-gold/25 pointer-events-none" viewBox="0 0 100 100" fill="none">
+          <polygon points="50,6 61,35 92,35 67,53 76,84 50,66 24,84 33,53 8,35 39,35" stroke="currentColor" stroke-width="2" fill="none"></polygon>
+          <circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+        </svg>
+        <div class="flex items-center gap-3 relative z-10 min-w-0">
+          <span class="w-12 h-12 rounded-full bg-white border border-muted-gold/60 flex items-center justify-center text-dark-green shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">dark_mode</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <p id="hijri-date-urdu" class="font-urdu text-urdu-title text-primary-text leading-tight" dir="rtl" data-design-text-token="urdu-title">١٢ رجب ١٤٤٨ ھ</p>
+              <span id="islamic-occasion-badge" class="hidden px-2.5 py-0.5 rounded-full bg-dark-green text-white font-label text-label-sm" data-design-text-token="label-sm"></span>
+            </div>
+            <p id="gregorian-date-en" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tuesday, 22 December 2026</p>
+          </div>
+        </div>
+        <a href="../21-settings/Settings.html#hijri-calendar" aria-label="Adjust Hijri date" class="relative z-10 w-10 h-10 rounded-full bg-white/90 border border-muted-gold/50 inline-flex items-center justify-center text-dark-green hover:bg-soft-mint shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+        </a>
+      </section>
+
+      <!-- Daily Progress Card -->
+      <section class="p-4 rounded-xl bg-soft-mint border border-outline-subtle flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-dark-green text-[20px]" aria-hidden="true">spa</span>
+            <h2 class="font-title text-title-md text-dark-green" data-design-text-token="title-md">Daily Progress</h2>
+          </div>
+          <a href="../14-my-progress/MyProgress.html" class="font-label text-label-md text-dark-green underline underline-offset-2" data-design-text-token="label-md">View All</a>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white overflow-hidden">
+          <div class="h-full w-2/3 bg-primary-green rounded-full"></div>
+        </div>
+        <div class="flex items-center justify-between text-dark-green">
+          <span class="font-body text-body-md" data-design-text-token="body-md">2 of 3 gentle steps today</span>
+          <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">66%</span>
+        </div>
+      </section>
+
+      <!-- Today's Parenting Guide (Featured Urdu Article) -->
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-primary-text" data-design-text-token="title-lg">Today&#39;s Parenting Guide</h2>
+          <a href="../10-learning-library/LearningLibrary.html" class="font-label text-label-md text-dark-green" data-design-text-token="label-md">Library</a>
+        </div>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="interactive" class="bg-white rounded-xl border border-outline-subtle p-4 shadow-sm flex flex-col gap-3 hover:border-primary-green transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-soft-mint text-dark-green font-urdu text-urdu-caption" dir="rtl" data-design-text-token="urdu-caption">اسلامی تربیت اور بچے</span>
+            <div class="flex items-center gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">4 min read</span>
+              <button id="home-article-bookmark-btn" type="button" aria-label="Save article for later" aria-pressed="false" class="w-9 h-9 rounded-full bg-white border border-outline-subtle inline-flex items-center justify-center text-dark-green hover:bg-soft-mint transition-colors">
+                <span id="home-article-bookmark-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+          </div>
+          <a href="../11-article-details/ArticleDetails.html" class="flex flex-col gap-3">
+            <img src="images/image_1.png" alt="Pakistani Muslim mother listening attentively to her child" class="w-full h-36 object-cover rounded-lg">
+            <div class="text-right flex flex-col gap-1" dir="rtl">
+              <h3 class="font-urdu text-urdu-title text-primary-text" data-design-text-token="urdu-title">بچوں کی بات توجہ سے سنیں</h3>
+              <p class="font-urdu text-urdu-body text-light-on-surface-variant" data-design-text-token="urdu-body">نبی کریم ﷺ بچوں کی بات پوری توجہ اور محبت سے سنتے تھے؛ جب آپ بچے کی آنکھوں میں دیکھ کر بات سنتی ہیں تو اس کا اعتماد بڑھتا ہے۔</p>
+            </div>
+          </a>
+        </article>
+      </section>
+
+      <!-- Today's Activity Card -->
+      <section class="flex flex-col gap-2">
+        <h2 class="font-title text-title-lg text-primary-text" data-design-text-token="title-lg">Today&#39;s Activity</h2>
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-terracotta-tint rounded-xl border border-soft-terracotta/60 p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-white text-primary-text font-label text-label-sm" data-design-text-token="label-sm">10 min • Ages 3–5</span>
+            <span class="material-symbols-outlined text-dark-green text-[22px]" aria-hidden="true">wb_sunny</span>
+          </div>
+          <div class="text-right flex flex-col gap-1" dir="rtl">
+            <h3 class="font-urdu text-urdu-title text-primary-text" data-design-text-token="urdu-title">آج اپنے بچے کے ساتھ دس منٹ گزاریں</h3>
+            <p class="font-urdu text-urdu-caption text-primary-text" data-design-text-token="urdu-caption">موبائل فون الگ رکھ کر بچے کے پسندیدہ کھیل میں دلچسپی لیں اور آخر میں شکر کی چھوٹی سی دعا سکھائیں۔</p>
+          </div>
+          <a href="../12-daily-activities/DailyActivities.html" class="w-full min-h-[48px] px-4 py-2.5 rounded-md bg-dark-green hover:bg-primary-green text-white font-label inline-flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Start Activity</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- Community Highlights -->
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-primary-text" data-design-text-token="title-lg">Community Highlights</h2>
+          <a href="../15-community-feed/CommunityFeed.html" class="font-label text-label-md text-dark-green" data-design-text-token="label-md">See Feed</a>
+        </div>
+        <a href="../17-post-details/PostDetails.html" class="p-4 rounded-xl bg-lavender border border-outline-subtle flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Fatima Z. • Lahore</span>
+            <span class="font-label text-label-sm text-dark-green" data-design-text-token="label-sm">18 replies</span>
+          </div>
+          <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">&#34;The 10-minute screen-free Prophet&#39;s stories tip helped my 5-year-old settle into bedtime calmly.&#34;</p>
+        </a>
+      </section>
+
+      <!-- Warm Motivational Section -->
+      <section class="p-4 rounded-xl bg-soft-mint border border-outline-subtle flex items-center gap-3">
+        <span class="w-11 h-11 rounded-full bg-white border border-outline-subtle flex items-center justify-center text-dark-green shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-dark-green" data-design-text-token="label-md">Gentle Reminder</span>
+          <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Every patient, loving moment with your child is a quiet blessing for your home.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Navigation -->
+    <nav aria-label="Main Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-outline-subtle px-2 py-2 flex items-center justify-around z-20">
+      <a href="../09-home-dashboard/HomeDashboard.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-md bg-soft-mint text-dark-green">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../10-learning-library/LearningLibrary.html" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-md text-light-on-surface-variant hover:text-dark-green">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Learn</span>
+      </a>
+      <a href="../15-community-feed/CommunityFeed.html" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-md text-light-on-surface-variant hover:text-dark-green">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Community</span>
+      </a>
+      <a href="../14-my-progress/MyProgress.html" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-md text-light-on-surface-variant hover:text-dark-green">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">trending_up</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+      </a>
+      <a href="../18-mothers-profile/MothersProfile.html" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-md text-light-on-surface-variant hover:text-dark-green">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    (function () {
+      let offsetDays = 0;
+      try {
+        const saved = localStorage.getItem('tarbiyah_hijri_offset');
+        if (saved === '-1' || saved === '1' || saved === '0') {
+          offsetDays = parseInt(saved, 10);
+        }
+      } catch (e) {}
+
+      const now = new Date();
+      const gregorianEl = document.getElementById('gregorian-date-en');
+      if (gregorianEl) {
+        gregorianEl.textContent = new Intl.DateTimeFormat('en-GB', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(now);
+      }
+
+      const hijriTarget = new Date(now.getTime() + offsetDays * 86400000);
+      const hijriEl = document.getElementById('hijri-date-urdu');
+      const badgeEl = document.getElementById('islamic-occasion-badge');
+
+      try {
+        const urduFormatter = new Intl.DateTimeFormat('ur-PK-u-ca-islamic-umalqura', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        const parts = urduFormatter.formatToParts(hijriTarget);
+        const day = parts.find(p => p.type === 'day')?.value || '';
+        const month = parts.find(p => p.type === 'month')?.value || '';
+        const year = parts.find(p => p.type === 'year')?.value || '';
+        if (hijriEl && day && month && year) {
+          hijriEl.textContent = `${day} ${month} ${year} ھ`;
+        }
+
+        const numFormatter = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+          day: 'numeric',
+          month: 'numeric'
+        });
+        const numParts = numFormatter.formatToParts(hijriTarget);
+        const hMonth = parseInt(numParts.find(p => p.type === 'month')?.value || '0', 10);
+        const hDay = parseInt(numParts.find(p => p.type === 'day')?.value || '0', 10);
+
+        let occasion = '';
+        if (hMonth === 9) occasion = 'Ramadan Mubarak';
+        else if (hMonth === 10 && hDay >= 1 && hDay <= 3) occasion = 'Eid-ul-Fitr';
+        else if (hMonth === 12 && hDay >= 10 && hDay <= 13) occasion = 'Eid-ul-Adha';
+        else if (hMonth === 1 && hDay >= 1 && hDay <= 10) occasion = 'Muharram';
+
+        if (badgeEl && occasion) {
+          badgeEl.textContent = occasion;
+          badgeEl.classList.remove('hidden');
+        }
+      } catch (e) {}
+
+      const homeBmBtn = document.getElementById('home-article-bookmark-btn');
+      const homeBmIcon = document.getElementById('home-article-bookmark-icon');
+      if (homeBmBtn && homeBmIcon) {
+        homeBmBtn.addEventListener('click', function () {
+          const isSaved = homeBmBtn.getAttribute('aria-pressed') === 'true';
+          const next = !isSaved;
+          homeBmBtn.setAttribute('aria-pressed', String(next));
+          homeBmBtn.setAttribute('aria-label', next ? 'Saved for later' : 'Save article for later');
+          homeBmIcon.textContent = next ? 'bookmark' : 'bookmark_border';
+          homeBmIcon.style.fontVariationSettings = next ? "'FILL' 1" : "'FILL' 0";
+          homeBmBtn.classList.toggle('bg-soft-mint', next);
+          homeBmBtn.classList.toggle('bg-white', !next);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
